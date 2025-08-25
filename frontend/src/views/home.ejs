@@ -1,0 +1,11 @@
+<% layout('layout') %>
+
+<section class="grid">
+  <% if ((products || []).length === 0) { %>
+    <p>Nenhum produto disponível no momento.</p>
+  <% } %>
+
+  <% (products || []).forEach(p => { %>
+    <%- include('partials/product-card', { product: p }) %>
+  <% }) %>
+</section>

@@ -1,0 +1,17 @@
+<nav class="nav">
+  <a class="brand" href="/" aria-label="Ir para a vitrine">
+    <img src="/public/img/eyros.png" alt="Eyros" class="brand-logo" />
+  </a>
+
+  <div class="spacer"></div>
+
+  <% if (user) { %>
+    <span class="user">Olá, <%= user.name || user.email || 'usuário' %></span>
+    <form action="/auth/logout" method="POST" style="display:inline;">
+      <button class="btn">Sair</button>
+    </form>
+  <% } else { %>
+    <a class="btn" href="/auth/login">Entrar</a>
+    <a class="btn" href="/auth/register">Registrar</a>
+  <% } %>
+</nav>

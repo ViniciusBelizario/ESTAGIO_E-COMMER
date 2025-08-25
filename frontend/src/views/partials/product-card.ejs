@@ -1,0 +1,19 @@
+<div class="product-card">
+  <div class="thumb">
+    <% if (product.imagemUrl) { %>
+      <img src="<%= product.imagemUrl %>" alt="<%= product.nome %>" />
+    <% } else { %>
+      <div class="no-image">Sem imagem</div>
+    <% } %>
+  </div>
+  <div class="info">
+    <h3><%= product.nome %></h3>
+    <% if (product.descricao) { %>
+      <p class="desc"><%= product.descricao %></p>
+    <% } %>
+    <div class="price">
+      R$ <%= Number(product.preco || 0).toFixed(2).replace('.', ',') %>
+    </div>
+    <button class="btn">Comprar</button>
+  </div>
+</div>

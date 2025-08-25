@@ -1,0 +1,29 @@
+<% layout('layout') %>
+
+<section class="auth">
+  <h2>Entrar</h2>
+
+  <% if (ok) { %>
+    <div class="alert"><%= ok %></div>
+  <% } %>
+  <% if (erro) { %>
+    <div class="alert error"><%= erro %></div>
+  <% } %>
+
+  <form action="/auth/login" method="POST" class="form">
+    <input type="hidden" name="next" value="<%= next || '/' %>" />
+
+    <label for="email">E-mail</label>
+    <input id="email" name="email" type="email" placeholder="seu@email.com" required />
+
+    <label for="password">Senha</label>
+    <input id="password" name="password" type="password" placeholder="••••••••" required />
+
+    <button class="btn primary" type="submit">Entrar</button>
+  </form>
+
+  <p style="margin-top:1rem;">
+    Não tem conta?
+    <a href="/auth/register">Registre-se</a>
+  </p>
+</section>
